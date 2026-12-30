@@ -70,3 +70,7 @@
 @keyframes splash-up { from { opacity: 0; transform: translateY(0.6rem); } }
 .splash-skip { position: absolute; top: 1rem; right: 1rem; min-height: 2.75rem; padding: 0 1rem; border: 2px solid currentColor; border-radius: 6px; background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
 @media print, (prefers-reduced-motion: reduce) { .splash { display: none; } }
+
+/* Stock photos (see PHOTOS.md): a plain base here, each look frames them in its own style. */
+.ph { display: block; width: 100%; height: auto; object-fit: cover; background: var(--accent-l, #e8e8e8); }
+.avatar-ph { flex: none; border-radius: 14px; object-fit: cover; background: var(--accent-l, #e8e8e8); }

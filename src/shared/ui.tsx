@@ -55,21 +55,17 @@ export function QrCode({ text, size = 160, dark = "#000", light = "#fff", label 
   );
 }
 
-/** A drawn pharmacist, not a photo. A real shop uses the pharmacist's own picture. */
-export function Avatar({ size = 96, coat = "#fff", skin = "#c58c63", bg = "#d9efe3", line = "#1b2b24" }: { size?: number; coat?: string; skin?: string; bg?: string; line?: string }) {
-  return (
-    <svg role="img" aria-label="Drawn picture of the pharmacist" width={size} height={size} viewBox="0 0 96 96">
-      <rect width="96" height="96" rx="14" fill={bg} />
-      <path d="M14 96c2-20 14-30 34-30s32 10 34 30z" fill={coat} stroke={line} strokeWidth="2" />
-      <path d="M40 66l8 14 8-14" fill="none" stroke={line} strokeWidth="2" />
-      <rect x="42" y="56" width="12" height="12" rx="4" fill={skin} />
-      <ellipse cx="48" cy="40" rx="15" ry="17" fill={skin} stroke={line} strokeWidth="2" />
-      <path d="M32 38c0-14 8-20 17-20s16 6 16 18c-4-6-9-8-17-8s-12 3-16 10z" fill={line} />
-      <circle cx="42" cy="42" r="1.8" fill={line} /><circle cx="54" cy="42" r="1.8" fill={line} />
-      <path d="M43 50c3 3 7 3 10 0" fill="none" stroke={line} strokeWidth="2" strokeLinecap="round" />
-      <path d="M70 70h8M74 66v8" stroke="#0b7a4b" strokeWidth="3" strokeLinecap="round" />
-    </svg>
-  );
+/** Where the photos are, so they load under the Pages path (credits in PHOTOS.md). */
+export const photo = (name: string) => `${import.meta.env.BASE_URL}photos/${name}.webp`;
+
+/** A cropped stock photo with its size set, so the page does not jump while it loads. */
+export function Photo({ name, alt, w, h, className = "" }: { name: string; alt: string; w: number; h: number; className?: string }) {
+  return <img src={photo(name)} alt={alt} width={w} height={h} loading="lazy" decoding="async" className={`ph ${className}`} />;
+}
+
+/** The pharmacist's picture. A stock photo stands in here; a real shop uses the pharmacist's own picture. */
+export function Avatar({ size = 96 }: { size?: number; coat?: string; skin?: string; bg?: string; line?: string }) {
+  return <img src={photo("pharmacist")} alt="Stock photo standing in for the registered pharmacist" width={size} height={size} className="avatar-ph" />;
 }
 
 /** Phones and visitors who ask for less motion get no 3D or animation. */

@@ -19,7 +19,7 @@ import { ArrowRight, Check, MapPin, Menu, MessageCircle, Phone, Printer, X } fro
 import PlanGuide, { Ribbon } from "../shared/PlanGuide";
 import { CATEGORIES, CHOOSER_URL, COMPLIANCE, RULES, SHOP, STOCK } from "../shared/data.js";
 import { groupHours, istParts, lastMonday, longDate, openStatus, rupees, STOCK_LABEL, whatsappUrl } from "../shared/logic.js";
-import { Avatar, prefersReducedMotion, QrCode, use3D, useNow, useRoute } from "../shared/ui";
+import { Avatar, Photo, prefersReducedMotion, QrCode, use3D, useNow, useRoute } from "../shared/ui";
 
 const Bottle3D = lazy(() => import("./Bottle3D"));
 
@@ -116,6 +116,12 @@ function Home({ status, updated, threeD }: { status: { open: boolean; text: stri
           {threeD ? <Suspense fallback={<BottleArt />}><Bottle3D /></Suspense> : <BottleArt />}
           {threeD && <p className="hint">Drag the bottle to turn it</p>}
         </div>
+      </section>
+
+      <section className="wrap photo-band" aria-label="Photos of a chemist's shop (stock photos)">
+        <Photo name="shop" alt="A pharmacist reading a medicine label at a well-stocked shelf" w={900} h={675} />
+        <Photo name="tablets" alt="Strips of tablets and capsules in many colours" w={900} h={675} />
+        <Photo name="shelf" alt="A shopkeeper reaching for a medicine box on a wooden shelf" w={900} h={675} />
       </section>
 
       <section className="wrap notice" aria-labelledby="notice-h">
@@ -332,7 +338,7 @@ export default function App() {
       <footer className="foot noprint">
         <div className="strip-line" aria-hidden />
         <div className="wrap foot-in">
-          <p>This is a sample website for a pharmacy. The shop, people, numbers and prices are made up. <a href={CHOOSER_URL}>See the other plans</a></p>
+          <p>This is a sample website for a pharmacy. The shop, people, numbers and prices are made up, and the photos are stock images. <a href={CHOOSER_URL}>See the other plans</a></p>
           <p>Website by Aman Raj, <a href="https://aman-0402.github.io/freelancer/work/arogya-medico/start/">pick the features you want</a>.</p>
         </div>
       </footer>
