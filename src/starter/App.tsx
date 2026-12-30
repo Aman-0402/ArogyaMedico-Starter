@@ -15,7 +15,7 @@
  */
 
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { ArrowRight, Check, ChevronDown, Clock, MapPin, Menu, MessageCircle, Phone, Printer, X } from "lucide-react";
+import { ArrowRight, Check, MapPin, Menu, MessageCircle, Phone, Printer, X } from "lucide-react";
 import PlanGuide, { Ribbon } from "../shared/PlanGuide";
 import { CATEGORIES, CHOOSER_URL, COMPLIANCE, RULES, SHOP, STOCK } from "../shared/data.js";
 import { groupHours, istParts, lastMonday, longDate, openStatus, rupees, STOCK_LABEL, whatsappUrl } from "../shared/logic.js";
@@ -52,35 +52,6 @@ function BottleArt() {
   );
 }
 
-/**
- * A status pill. Press it for today's hours and the three ways to reach the shop.
- * The idea comes from the free Dynamic Island on Skiper UI; this one is written from scratch with plain CSS.
- */
-function Island({ status }: { status: { open: boolean; text: string } }) {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const today = groupHours(SHOP.hours).find((g) => g.days.includes(istParts().day));
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: Event) => { if (e instanceof KeyboardEvent ? e.key === "Escape" : !ref.current?.contains(e.target as Node)) setOpen(false); };
-    addEventListener("pointerdown", close); addEventListener("keydown", close);
-    return () => { removeEventListener("pointerdown", close); removeEventListener("keydown", close); };
-  }, [open]);
-  return (
-    <div className="island" ref={ref}>
-      <button type="button" className={`island-pill ${status.open ? "is-open" : ""}`} aria-expanded={open} aria-controls="island-panel" onClick={() => setOpen(!open)}>
-        <span className="dot" aria-hidden />{status.text}<ChevronDown size={16} aria-hidden className="chev" />
-      </button>
-      <div id="island-panel" className="island-panel" hidden={!open} data-open={open}>
-        <p className="island-day"><Clock size={16} aria-hidden />Today, {today?.text ?? "closed"}</p>
-        <a href={`tel:+91${SHOP.phone}`}><Phone size={18} aria-hidden />Call {phone}</a>
-        <a href={wa} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />WhatsApp</a>
-        <a href={maps} target="_blank" rel="noreferrer"><MapPin size={18} aria-hidden />Directions</a>
-      </div>
-    </div>
-  );
-}
-
 /** Once per visit: six capsules pop out of a blister strip, then the name. About 2.4 seconds, skippable. */
 const KEY = "arogya-starter-intro";
 function Opening() {
@@ -98,6 +69,7 @@ function Opening() {
   return (
     <div className="opening" role="status" aria-label={`Loading ${SHOP.name}`} onClick={done}>
       <div className="strip" aria-hidden>{Array.from({ length: 6 }, (_, i) => <span key={i} style={{ "--i": i } as React.CSSProperties} className={i % 3 === 1 ? "y" : ""} />)}</div>
+      <span className="cross lg" aria-hidden>+</span>
       <p className="opening-name" aria-hidden>{SHOP.name}</p>
       <p className="opening-tag" aria-hidden>{SHOP.tagline}</p>
       <button type="button" className="skip-intro" onClick={(e) => { e.stopPropagation(); done(); }}>Skip</button>
@@ -138,7 +110,7 @@ function Home({ status, updated, threeD }: { status: { open: boolean; text: stri
             <a className="btn" href={wa} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />Order on WhatsApp</a>
             <a className="btn" href={maps} target="_blank" rel="noreferrer"><MapPin size={18} aria-hidden />Directions</a>
           </p>
-          <p className={`status ${status.open ? "is-open" : ""}`}><span className="dot" aria-hidden />{status.text}</p>
+          <p className={`status ${status.open ? "is-open" : ""}`}>{status.text}</p>
         </div>
         <div className="shelf">
           {threeD ? <Suspense fallback={<BottleArt />}><Bottle3D /></Suspense> : <BottleArt />}
@@ -174,7 +146,7 @@ function Home({ status, updated, threeD }: { status: { open: boolean; text: stri
         <div>
           <h2 id="come-h">Come in, call or send a message</h2>
           <p>{SHOP.address}</p>
-          <p className={`status ${status.open ? "is-open" : ""}`}><span className="dot" aria-hidden />{status.text}</p>
+          <p className={`status ${status.open ? "is-open" : ""}`}>{status.text}</p>
         </div>
         <p className="actions"><a className="btn solid" href="#/visit">Hours and delivery <ArrowRight size={18} aria-hidden /></a><a className="btn" href="#/licence">See our licence</a></p>
       </section>
@@ -261,7 +233,7 @@ function Visit({ now }: { now: Date }) {
       <div className="shop-grid">
         <section aria-labelledby="hours-h">
           <h2 id="hours-h">Opening hours</h2>
-          <p className={`status ${status.open ? "is-open" : ""}`}><span className="dot" aria-hidden />{status.text}</p>
+          <p className={`status ${status.open ? "is-open" : ""}`}>{status.text}</p>
           <table className="hours"><tbody>{groupHours(SHOP.hours).map((g) => (
             <tr key={g.label} className={g.days.includes(today) ? "today" : ""}><th scope="row">{g.label}{g.days.includes(today) && <span> (today)</span>}</th><td>{g.text}</td></tr>
           ))}</tbody></table>
@@ -342,7 +314,7 @@ export default function App() {
           <nav id="nav" className={menu ? "open" : ""} aria-label="Pages">
             {PAGES.map(([id, label]) => <a key={id} href={`#/${id}`} aria-current={page === id ? "page" : undefined}>{label}</a>)}
           </nav>
-          <Island status={status} />
+          <a className="btn solid call" href={`tel:+91${SHOP.phone}`}><Phone size={18} aria-hidden /><span>Call {phone}</span></a>
           <button type="button" className="menu-btn" aria-expanded={menu} aria-controls="nav" onClick={() => setMenu(!menu)}>{menu ? <X size={22} aria-label="Close menu" /> : <Menu size={22} aria-label="Open menu" />}</button>
         </div>
       </header>
@@ -361,7 +333,7 @@ export default function App() {
         <div className="strip-line" aria-hidden />
         <div className="wrap foot-in">
           <p>This is a sample website for a pharmacy. The shop, people, numbers and prices are made up. <a href={CHOOSER_URL}>See the other plans</a></p>
-          <p>Website by Aman Raj, <a href="https://aman-0402.github.io/freelancer/work/arogya-medico/start/">pick the features you want</a>. The status pill is inspired by the free Dynamic Island on <a href="https://skiper-ui.com/">Skiper UI</a>.</p>
+          <p>Website by Aman Raj, <a href="https://aman-0402.github.io/freelancer/work/arogya-medico/start/">pick the features you want</a>.</p>
         </div>
       </footer>
     </>

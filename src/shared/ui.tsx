@@ -106,3 +106,31 @@ export function store<T>(key: string, fallback: T) {
     },
   };
 }
+
+/** The opening: a capsule closes, then the name. Once per visit, about two seconds, skippable. Colours come from --splash-* on the look. */
+export function Splash({ id, name, tag }: { id: string; name: string; tag?: string }) {
+  const KEY = `${id}-splash`;
+  const [show, setShow] = useState(() => {
+    if (prefersReducedMotion()) return false;
+    try { return !sessionStorage.getItem(KEY); } catch { return false; }
+  });
+  const done = () => { try { sessionStorage.setItem(KEY, "1"); } catch { /* private mode: it will show again */ } setShow(false); };
+  useEffect(() => {
+    if (!show) return;
+    const timer = setTimeout(done, 2300);
+    return () => clearTimeout(timer);
+  }, [show]);
+  if (!show) return null;
+  return (
+    <div className="splash" role="status" aria-label={`Loading ${name}`} onClick={done}>
+      <svg className="splash-caps" viewBox="0 0 120 56" aria-hidden>
+        <path className="l" d="M60 4H28a24 24 0 0 0 0 48h32z" />
+        <path className="r" d="M60 4h32a24 24 0 0 1 0 48H60z" />
+        <path className="plus" d="M33 26h7v-7h4v7h7v4h-7v7h-4v-7h-7z" />
+      </svg>
+      <p className="splash-name" aria-hidden>{name}</p>
+      {tag && <p className="splash-tag" aria-hidden>{tag}</p>}
+      <button type="button" className="splash-skip" onClick={(e) => { e.stopPropagation(); done(); }}>Skip</button>
+    </div>
+  );
+}

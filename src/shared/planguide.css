@@ -15,7 +15,7 @@
  */
 
 /* The plan guide and the ribbon. Uses each site's own --ink, --muted and --line, so it fits all four looks. */
-.pg-ribbon { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.15rem 1.5rem; align-items: baseline; padding: 0.45rem clamp(1rem, 3vw, 2rem); background: #0e1a16; color: #e6efe9; font-size: 0.9rem; line-height: 1.4; }
+.pg-ribbon { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.15rem 1.5rem; align-items: baseline; padding: 0.45rem max(clamp(1rem, 3vw, 2rem), calc((100% - 1450px) / 2 + clamp(1rem, 3vw, 2rem))); background: #0e1a16; color: #e6efe9; font-size: 0.9rem; line-height: 1.4; }
 .pg-ribbon p { margin: 0; } .pg-ribbon b { color: #fff; } .pg-ribbon span { opacity: 0.8; }
 .pg-ribbon-links { display: flex; gap: 1.25rem; } .pg-ribbon a { color: #fff; text-underline-offset: 3px; display: inline-block; padding-block: 0.2rem; }
 @media (max-width: 40rem) { .pg-ribbon { font-size: 0.82rem; } .pg-ribbon-links { gap: 1rem; } }
@@ -43,8 +43,8 @@
 .pg-cols li { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; padding: 0.4rem 0; } .pg-cols svg { margin-top: 0.2rem; color: var(--pg-accent); }
 .pg-note { margin: 1.5rem 0 0; padding: 0.9rem 1rem; border-left: 4px solid var(--pg-accent); background: var(--soft); max-width: 70ch; }
 .pg-leaves { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 0 clamp(1.5rem, 4vw, 4rem); }
-.pg-leaves li { display: grid; grid-template-columns: auto 1fr auto; gap: 0.6rem; align-items: baseline; padding: 0.7rem 0; border-bottom: 1px solid var(--line); color: var(--muted); } .pg-leaves b { color: var(--ink); font-size: 0.9rem; border: 1px solid var(--line); padding: 0.1rem 0.6rem; border-radius: 999px; }
-.pg-every { margin-top: 2rem; } .pg-every-list { display: flex; flex-wrap: wrap; gap: 0.5rem; } .pg-every-list li { padding: 0.35rem 0.85rem; border-radius: 999px; background: var(--soft); font-size: 0.95rem; }
+.pg-leaves li { display: grid; grid-template-columns: auto 1fr auto; gap: 0.6rem; align-items: baseline; padding: 0.7rem 0; border-bottom: 1px solid var(--line); color: var(--muted); } .pg-leaves b { color: var(--ink); font-size: 0.9rem; border: 1px solid var(--line); padding: 0.1rem 0.6rem; border-radius: 6px; }
+.pg-every { margin-top: 2rem; } .pg-every-list { display: flex; flex-wrap: wrap; gap: 0.5rem; } .pg-every-list li { padding: 0.35rem 0.85rem; border-radius: 6px; background: var(--soft); font-size: 0.95rem; }
 .pg-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; padding-top: 1rem; border-top: 1px solid var(--line); padding-top: clamp(1.75rem, 3.5vw, 3rem); }
 .pg-btn { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.4rem; border: 2px solid var(--ink); border-radius: 8px; color: var(--ink); text-decoration: none; font-weight: 700; transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1); }
 .pg-btn:hover { background: var(--soft); } .pg-btn:active { transform: scale(0.97); }
@@ -53,3 +53,20 @@
 @media (max-width: 56rem) { .pg-head { grid-template-columns: 1fr; } }
 @media (max-width: 30rem) { .pg-facts { grid-template-columns: 1fr; } .pg-facts div:nth-child(even) { padding-left: 0; border-left: 0; } }
 @media (prefers-reduced-motion: reduce) { .pg-pages svg, .pg-btn { transition: none; } }
+
+/* The opening (Splash in ui.tsx). Each look sets --splash-bg, --splash-fg, --splash-a and --splash-b. */
+.splash { position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: 0.6rem; padding: 1rem; text-align: center; background: var(--splash-bg, #fff); color: var(--splash-fg, #111); cursor: pointer; animation: splash-out 0.4s ease 1.9s forwards; }
+@keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+.splash-caps { width: clamp(6.5rem, 22vw, 9rem); height: auto; overflow: visible; margin-bottom: 0.6rem; animation: splash-tilt 0.5s ease 0.85s both; }
+.splash-caps path { stroke: var(--splash-fg, #111); stroke-width: 3; stroke-linejoin: round; }
+.splash-caps .l { fill: var(--splash-a, #0b7a4b); animation: splash-l 0.7s cubic-bezier(0.23, 1, 0.32, 1) 0.1s both; }
+.splash-caps .r { fill: var(--splash-b, #ffd23f); animation: splash-r 0.7s cubic-bezier(0.23, 1, 0.32, 1) 0.1s both; }
+.splash-caps .plus { fill: #fff; stroke: none; animation: splash-up 0.4s ease 0.7s both; }
+@keyframes splash-l { from { transform: translateX(-2.2rem); opacity: 0; } }
+@keyframes splash-r { from { transform: translateX(2.2rem); opacity: 0; } }
+@keyframes splash-tilt { to { transform: rotate(-16deg); } }
+.splash-name { margin: 0; font-size: clamp(2.2rem, 9vw, 4rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1; animation: splash-up 0.5s ease 0.9s both; }
+.splash-tag { margin: 0; font-size: 1.1rem; opacity: 0.85; animation: splash-up 0.5s ease 1.15s both; }
+@keyframes splash-up { from { opacity: 0; transform: translateY(0.6rem); } }
+.splash-skip { position: absolute; top: 1rem; right: 1rem; min-height: 2.75rem; padding: 0 1rem; border: 2px solid currentColor; border-radius: 6px; background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+@media print, (prefers-reduced-motion: reduce) { .splash { display: none; } }
