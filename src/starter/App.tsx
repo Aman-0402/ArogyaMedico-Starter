@@ -320,7 +320,7 @@ export default function App() {
           <nav id="nav" className={menu ? "open" : ""} aria-label="Pages">
             {PAGES.map(([id, label]) => <a key={id} href={`#/${id}`} aria-current={page === id ? "page" : undefined}>{label}</a>)}
           </nav>
-          <a className="btn solid call" href={`tel:+91${SHOP.phone}`}><Phone size={18} aria-hidden /><span>Call {phone}</span></a>
+          <a className="btn solid call" href={`tel:+91${SHOP.phone}`} aria-label={`Call ${phone}`}><Phone size={18} aria-hidden /><span>Call {phone}</span></a>
           <button type="button" className="menu-btn" aria-expanded={menu} aria-controls="nav" onClick={() => setMenu(!menu)}>{menu ? <X size={22} aria-label="Close menu" /> : <Menu size={22} aria-label="Open menu" />}</button>
         </div>
       </header>
