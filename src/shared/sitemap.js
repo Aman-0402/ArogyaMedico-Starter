@@ -42,6 +42,8 @@ const BASIC = [
   ["contact", "Contact", "Hours, address, directions and a question form that opens WhatsApp."],
 ];
 
+const BUSINESS_HOME = ["", "Home", "Search first, then a stock strip you can tap, the three ways to get your medicine, and the licence at a glance."];
+
 const BUSINESS_EXTRA = [
   ["care/diabetes", "Diabetes care", "What we stock for diabetes, plain tips and when to ask the pharmacist."],
   ["care/heart", "Heart and blood pressure", "Medicines and home checks for blood pressure, with what to watch."],
@@ -65,7 +67,7 @@ const row = ([id, label, text]) => ({ id, label, text });
 export const SITEMAP = {
   starter: STARTER.map(row),
   basic: BASIC.map(row),
-  business: [...BASIC, ...BUSINESS_EXTRA].map(row),
+  business: [BUSINESS_HOME, ...BASIC.slice(1), ...BUSINESS_EXTRA].map(row),
   premium: [BASIC[0], ...PREMIUM_EXTRA.slice(0, 3), ...BASIC.slice(2), ...BUSINESS_EXTRA, ...PREMIUM_EXTRA.slice(3)].map(row),
 };
 
