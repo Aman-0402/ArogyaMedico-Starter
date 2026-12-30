@@ -1,0 +1,30 @@
+{
+  "name": "arogya-medico-starter",
+  "private": true,
+  "author": "Aman Raj (Aman-0402) <https://aman-0402.github.io/freelancer/>",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "tsc --noEmit",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible-mono": "^6.0.0",
+    "@fontsource/atkinson-hyperlegible-next": "^6.0.0",
+    "lucide-react": "^1.97.0",
+    "qrcode-generator": "^2.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
