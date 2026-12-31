@@ -44,6 +44,60 @@ export function PageFlow({ k, children }: { k: string; children: ReactNode }) {
 }
 
 /**
+ * Leaving for the plan chooser feels like opening a new page: a curtain closes over this one from the top, then the chooser loads.
+ * It watches plain left clicks on any link to `url` (the footer line, the ribbon, the plan page button), so no link needs marking.
+ * Reduced motion, new-tab clicks and print follow the link at once. Reaching for a link also asks the browser to fetch the chooser
+ * in the background, once, so it opens sooner.
+ */
+export function useCurtain(url: string) {
+  useEffect(() => {
+    const goal = new URL(url, location.href);
+    const linkTo = (e: Event) => {
+      const a = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>("a[href]") : null;
+      if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return null;
+      const to = new URL(a.href, location.href);
+      return to.origin === goal.origin && to.pathname === goal.pathname ? to : null;
+    };
+    let warmed = false;
+    const warm = (e: Event) => {
+      if (warmed || !linkTo(e)) return;
+      warmed = true;
+      const link = document.createElement("link");
+      link.rel = "prefetch";
+      link.href = goal.href;
+      document.head.append(link);
+    };
+    const click = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const to = linkTo(e);
+      if (!to) return;
+      e.preventDefault();
+      if (document.querySelector(".pf-curtain")) return;
+      const veil = document.createElement("div");
+      veil.className = "pf-curtain";
+      veil.setAttribute("aria-hidden", "true");
+      document.body.append(veil);
+      setTimeout(() => { location.href = to.href; }, 270);
+    };
+    // Coming back with the Back button can restore this page as it was left, with the curtain down.
+    const back = (e: PageTransitionEvent) => { if (e.persisted) document.querySelectorAll(".pf-curtain").forEach((n) => n.remove()); };
+    document.addEventListener("click", click);
+    document.addEventListener("pointerover", warm);
+    document.addEventListener("focusin", warm);
+    document.addEventListener("touchstart", warm, { passive: true });
+    addEventListener("pageshow", back);
+    return () => {
+      document.removeEventListener("click", click);
+      document.removeEventListener("pointerover", warm);
+      document.removeEventListener("focusin", warm);
+      document.removeEventListener("touchstart", warm);
+      removeEventListener("pageshow", back);
+    };
+  }, [url]);
+}
+
+/**
  * Loads the code of later pages once the visitor shows up: a touch, a scroll, a key press or a mouse move.
  * A test run that never touches the page never pays for it. One loader, called once.
  */

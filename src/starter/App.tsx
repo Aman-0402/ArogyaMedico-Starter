@@ -20,7 +20,7 @@ import PlanGuide, { Ribbon } from "../shared/PlanGuide";
 import { CATEGORIES, CHOOSER_URL, COMPLIANCE, RULES, SHOP, STOCK } from "../shared/data.js";
 import { groupHours, istParts, lastMonday, longDate, openStatus, rupees, STOCK_LABEL, whatsappUrl } from "../shared/logic.js";
 import { ContactTiles, FootLicence, hideClass, Plates, QuickBar, use3DEverywhere, useHeaderHide, useSheet } from "../shared/phone";
-import { PageFlow } from "../shared/pageflow";
+import { PageFlow, useCurtain } from "../shared/pageflow";
 import { Avatar, Photo, prefersReducedMotion, QrCode, useNow, useRoute } from "../shared/ui";
 
 const Bottle3D = lazy(() => import("./Bottle3D"));
@@ -297,6 +297,7 @@ export default function App() {
   const route = useRoute();
   const page = route.split("/")[0];
   const now = useNow();
+  useCurtain(CHOOSER_URL);
   const threeD = use3DEverywhere();
   const [menu, setMenu] = useState(false);
   const head = useHeaderHide(menu);

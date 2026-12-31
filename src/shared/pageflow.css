@@ -42,3 +42,9 @@
 @media print {
   .pf-go { animation: none; }
 }
+
+/* Leaving for the plan chooser (useCurtain): a curtain in the colour of the chooser's opening screen closes from the top of the screen.
+   A transform only, no opacity. z-index 300 sits above the opening screen (200). */
+.pf-curtain { position: fixed; inset: 0; z-index: 300; background: #14221c; transform: translateY(-101%); animation: pf-curtain-in 260ms cubic-bezier(0.5, 0, 0.2, 1) forwards; }
+@keyframes pf-curtain-in { from { transform: translateY(-101%); } to { transform: translateY(0); } }
+@media print, (prefers-reduced-motion: reduce) { .pf-curtain { display: none; } }
