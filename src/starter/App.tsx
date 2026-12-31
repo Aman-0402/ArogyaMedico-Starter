@@ -19,7 +19,8 @@ import { ArrowRight, Check, MapPin, Menu, MessageCircle, Phone, Printer, X } fro
 import PlanGuide, { Ribbon } from "../shared/PlanGuide";
 import { CATEGORIES, CHOOSER_URL, COMPLIANCE, RULES, SHOP, STOCK } from "../shared/data.js";
 import { groupHours, istParts, lastMonday, longDate, openStatus, rupees, STOCK_LABEL, whatsappUrl } from "../shared/logic.js";
-import { Avatar, Photo, prefersReducedMotion, QrCode, use3D, useNow, useRoute } from "../shared/ui";
+import { ContactTiles, FootLicence, hideClass, Plates, QuickBar, use3DEverywhere, useHeaderHide, useSheet } from "../shared/phone";
+import { Avatar, Photo, prefersReducedMotion, QrCode, useNow, useRoute } from "../shared/ui";
 
 const Bottle3D = lazy(() => import("./Bottle3D"));
 
@@ -127,10 +128,10 @@ function Home({ status, updated, threeD }: { status: { open: boolean; text: stri
       <section className="wrap notice" aria-labelledby="notice-h">
         <h2 id="notice-h">Shown here because the rule asks us to</h2>
         <dl>
-          <div><dt>Drug licence</dt><dd className="mono">{licence.numbers.map((n) => <span key={n}>{n}</span>)}<a href="#/licence">Licence and pharmacist <ArrowRight size={16} aria-hidden /></a></dd></div>
-          <div><dt>Pharmacist</dt><dd>{pharmacist.name}, {pharmacist.degree}<span className="mono">Reg. {pharmacist.number}</span></dd></div>
-          <div><dt>Stock list updated</dt><dd>{updated}<a href="#/medicines">See the list <ArrowRight size={16} aria-hidden /></a></dd></div>
-          <div><dt>At our counter</dt><dd>A QR code opens this site<a href="#/notice">Print the notice <ArrowRight size={16} aria-hidden /></a></dd></div>
+          <div className="kit-card"><dt>Drug licence</dt><dd><Plates numbers={licence.numbers} /><a className="stretch" href="#/licence">Licence and pharmacist <ArrowRight size={16} aria-hidden /></a></dd></div>
+          <div className="kit-card"><dt>Pharmacist</dt><dd>{pharmacist.name}, {pharmacist.degree}<Plates numbers={[pharmacist.number]} /><a className="stretch" href="#/licence">Registration details <ArrowRight size={16} aria-hidden /></a></dd></div>
+          <div className="kit-card"><dt>Stock list updated</dt><dd>{updated}<a className="stretch" href="#/medicines">See the list <ArrowRight size={16} aria-hidden /></a></dd></div>
+          <div className="kit-card"><dt>At our counter</dt><dd>A QR code opens this site<a className="stretch" href="#/notice">Print the notice <ArrowRight size={16} aria-hidden /></a></dd></div>
         </dl>
       </section>
 
@@ -204,7 +205,7 @@ function Licence() {
           <dl>
             <div><dt>Pharmacy name</dt><dd>{SHOP.name}</dd></div>
             <div><dt>Drug licence</dt><dd>{licence.forms}</dd></div>
-            <div><dt>Licence numbers</dt><dd className="mono">{licence.numbers.join(" and ")}</dd></div>
+            <div><dt>Licence numbers</dt><dd><Plates numbers={licence.numbers} /></dd></div>
             <div><dt>Licence holder</dt><dd>{licence.holder}</dd></div>
             <div><dt>Address of the licensed premises</dt><dd>{licence.holderAddress}</dd></div>
             <div><dt>Retention</dt><dd>{licence.retention}</dd></div>
@@ -216,7 +217,7 @@ function Licence() {
             <Avatar size={120} bg="#e5f2ea" />
             <p className="who">{pharmacist.name}, {pharmacist.degree}</p>
             <p>{pharmacist.council}</p>
-            <p className="mono">Reg. {pharmacist.number}</p>
+            <p className="reg">Registration no.</p><Plates numbers={[pharmacist.number]} />
             <p className="fine">{pharmacist.note}</p>
           </div>
         </aside>
@@ -295,8 +296,10 @@ export default function App() {
   const route = useRoute();
   const page = route.split("/")[0];
   const now = useNow();
-  const threeD = use3D();
+  const threeD = use3DEverywhere();
   const [menu, setMenu] = useState(false);
+  const head = useHeaderHide(menu);
+  useSheet(menu, () => setMenu(false));
   const main = useRef<HTMLElement>(null);
   const first = useRef(true);
   const status = openStatus(SHOP.hours, now);
@@ -314,11 +317,13 @@ export default function App() {
       <Opening />
       <a className="skip" href="#main">Skip to the main part</a>
       <div className="noprint"><Ribbon id="starter" /></div>
-      <header className="bar noprint">
+      <header className={`bar noprint${hideClass(head)}`} onFocusCapture={head.show}>
         <div className="wrap bar-in">
           <a className="mark" href="#/"><span className="cross" aria-hidden>+</span>{SHOP.name}</a>
           <nav id="nav" className={menu ? "open" : ""} aria-label="Pages">
             {PAGES.map(([id, label]) => <a key={id} href={`#/${id}`} aria-current={page === id ? "page" : undefined}>{label}</a>)}
+            <ContactTiles className="kit-sheet-tiles" />
+            <p className={`kit-sheet-note status ${status.open ? "is-open" : ""}`}>{status.text}</p>
           </nav>
           <a className="btn solid call" href={`tel:+91${SHOP.phone}`} aria-label={`Call ${phone}`}><Phone size={18} aria-hidden /><span>Call {phone}</span></a>
           <button type="button" className="menu-btn" aria-expanded={menu} aria-controls="nav" onClick={() => setMenu(!menu)}>{menu ? <X size={22} aria-label="Close menu" /> : <Menu size={22} aria-label="Open menu" />}</button>
@@ -335,9 +340,21 @@ export default function App() {
         {!["", "medicines", "licence", "visit", "notice", "plan"].includes(page) && <section className="wrap page"><h1>Page not found</h1><p><a href="#/">Go to the home page</a></p></section>}
       </main>
 
+      <div className="noprint"><QuickBar hide={menu} /></div>
       <footer className="foot noprint">
         <div className="strip-line" aria-hidden />
         <div className="wrap foot-in">
+          <ContactTiles className="kit-foot-tiles" />
+          <div className="foot-cols">
+            <div><h2>Pages</h2><ul>{PAGES.map(([id, label]) => <li key={id}><a href={`#/${id}`}>{label}</a></li>)}</ul></div>
+            <div>
+              <h2>Visit</h2>
+              <p>{SHOP.address}</p>
+              <p className={`status ${status.open ? "is-open" : ""}`}>{status.text}</p>
+              <table className="foot-hours"><tbody>{groupHours(SHOP.hours).map((g: { label: string; text: string }) => <tr key={g.label}><th scope="row">{g.label}</th><td>{g.text}</td></tr>)}</tbody></table>
+            </div>
+          </div>
+          <FootLicence updated={updated} href="#/licence" />
           <p>This is a sample website for a pharmacy. The shop, people, numbers and prices are made up, and the photos are stock images. <a href={CHOOSER_URL}>See the other plans</a></p>
           <p>Website by Aman Raj, <a href="https://aman-0402.github.io/freelancer/work/arogya-medico/start/">pick the features you want</a>.</p>
         </div>

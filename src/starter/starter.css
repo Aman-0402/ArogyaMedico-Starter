@@ -19,7 +19,7 @@
   /* Saffron and butter on white, like the printed label on a chemist's counter. Green is kept for "in stock" only. */
   --ink: #1b1510; --muted: #5a4a3c; --green: #b85400; --green-d: #8f3f00; --tint: #fff0d9; --paper: #ffffff; --line: #e3d3bf;
   --label: #ffd23f; --warn: #7a4a00; --warn-bg: #fff3d6; --bad: #8f1d1d; --bad-bg: #fde9e7; --ok-bg: #dff3e6; --ok: #0a6b43; --sky: #d9eefb;
-  --r: 6px; --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --r: 6px; --ease: cubic-bezier(0.23, 1, 0.32, 1); --surface: #fff; --accent: var(--green); --accent-ink: #fff; --mono: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
   font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif; color: var(--ink); background: var(--paper);
 }
 * { box-sizing: border-box; }
@@ -47,14 +47,17 @@ h3 { font-size: 1.25rem; margin: 1.5rem 0 0.4rem; }
 .bar-in { display: flex; align-items: center; gap: 1rem; min-height: 4rem; }
 .mark { display: flex; align-items: center; gap: 0.55rem; font-weight: 800; font-size: 1.2rem; color: var(--ink); text-decoration: none; margin-right: auto; }
 .bar nav { display: flex; gap: 0.25rem; }
-.bar nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border-radius: var(--r); color: var(--ink); text-decoration: none; font-weight: 700; }
-.bar nav a:hover { background: var(--tint); } .bar nav a[aria-current="page"] { background: var(--label); color: var(--ink); box-shadow: inset 0 -3px 0 var(--ink); }
+.bar nav > a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border-radius: var(--r); color: var(--ink); text-decoration: none; font-weight: 700; }
+.bar nav > a:hover { background: var(--tint); } .bar nav > a[aria-current="page"] { background: var(--label); color: var(--ink); box-shadow: inset 0 -3px 0 var(--ink); }
 .menu-btn { display: none; min-width: 2.75rem; min-height: 2.75rem; border: 1px solid var(--line); background: #fff; border-radius: var(--r); color: var(--ink); cursor: pointer; place-items: center; }
 .bar .call { white-space: nowrap; }
 @media (max-width: 52rem) {
   .menu-btn { display: inline-grid; }
-  .bar nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-bottom: 1px solid var(--line); padding: 0.5rem 1rem 1rem; flex-direction: column; }
+  .bar nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-bottom: 4px solid var(--ink); padding: 0.4rem 1rem 1.1rem; flex-direction: column; gap: 0; max-height: calc(100dvh - 4.4rem); overflow-y: auto; overscroll-behavior: contain; }
   .bar nav.open { display: flex; }
+  .bar nav > a { min-height: 3.4rem; padding: 0 0.6rem; border-radius: 0; border-bottom: 1px solid var(--line); font-size: 1.15rem; justify-content: space-between; }
+  .bar nav > a::after { content: "\203A"; font-size: 1.6rem; line-height: 1; color: var(--muted); }
+  .bar nav > a[aria-current="page"] { box-shadow: inset 4px 0 0 var(--ink); padding-left: 1rem; }
 }
 @media (max-width: 40rem) { .bar .call span { display: none; } .bar .call { padding: 0; width: 2.75rem; min-height: 2.75rem; justify-content: center; } .mark { font-size: 1.05rem; } }
 
@@ -115,7 +118,7 @@ tbody tr:last-child > * { border-bottom: 0; } tbody tr:hover { background: #fbfd
 .badge-top { display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1.1rem; background: var(--green); color: #fff; font-weight: 800; } .badge-top .cross { background: #fff; color: var(--green); }
 .badge-body { display: grid; justify-items: start; gap: 0.15rem; padding: 1.25rem 1.1rem 1.4rem; } .badge-body p { margin: 0; } .badge-body .who { font-size: 1.3rem; font-weight: 800; margin-top: 0.6rem; } .badge-body svg { border-radius: 14px; }
 .span { grid-column: 1 / -1; }
-@media (max-width: 58rem) { .hero, .two { grid-template-columns: 1fr; } .shelf { min-height: 22rem; } .cert dl div { grid-template-columns: 1fr; } }
+@media (max-width: 58rem) { .hero, .two { grid-template-columns: 1fr; }  .cert dl div { grid-template-columns: 1fr; } }
 
 /* Medicines page. */
 .page { padding-block: clamp(1.5rem, 4vw, 3rem) 4rem; } .page-head { margin-bottom: 1.5rem; } .page-head h1 { font-size: clamp(2.2rem, 1.2rem + 3.4vw, 3.9rem); }
@@ -183,3 +186,24 @@ html.intro, html.intro body { overflow: hidden; }
 .photo-band .ph:nth-child(1) { box-shadow: 7px 7px 0 var(--label); } .photo-band .ph:nth-child(2) { box-shadow: 7px 7px 0 var(--green); } .photo-band .ph:nth-child(3) { box-shadow: 7px 7px 0 var(--sky); }
 .avatar-ph { border: 2px solid var(--ink); }
 @media (max-width: 44rem) { .photo-band { grid-template-columns: 1fr; } .photo-band .ph { aspect-ratio: 16 / 10; } }
+/* Phone pass: hero fit, notice tiles that are links as a whole, licence plates, a structured foot. */
+@media (max-width: 58rem) { .shelf { min-height: min(22rem, 64svh); } .hint { left: 0.8rem; } }
+.notice dl > div { transition: filter 0.15s; } .notice dl > div:hover { filter: brightness(0.97); }
+.notice .kit-card:focus-within { outline-offset: -5px; }
+.notice dd .kit-plates { margin-block: 0.15rem; }
+.badge-body .reg { margin-top: 0.5rem; color: var(--muted); } .badge-body .kit-plates { margin-top: 0.2rem; }
+.cert dd .kit-plates { margin-block: 0.1rem; }
+.foot-in > .kit-tiles { margin-bottom: 1.4rem; }
+.foot-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(1.25rem, 4vw, 3rem); margin-bottom: 1.5rem; }
+.foot h2 { margin: 0 0 0.5rem; font-size: 1rem; color: #fff; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.1rem; }
+.foot li a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.foot-cols p { margin: 0 0 0.4rem; } .foot-cols .status { color: #ffd23f; } .foot-cols .status.is-open { color: #8be0a6; }
+.foot-hours { border-collapse: collapse; margin-top: 0.5rem; font-size: 0.95rem; } .foot-hours th, .foot-hours td { padding: 0.35rem 1rem 0.35rem 0; border: 0; background: none; font-weight: 400; color: #d4e3da; text-align: left; } .foot-hours th { white-space: nowrap; }
+.foot .kit-lic { color: var(--ink); } .foot .kit-lic a { color: var(--ink); } .foot .kit-lic p, .foot .kit-lic h2 { color: var(--ink); } .foot .kit-lic .kit-lic-line, .foot .kit-lic small { color: var(--muted); }
+@media (max-width: 40rem) {
+  .foot-cols { grid-template-columns: 1fr; }
+  .foot-cols ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot-in { padding-bottom: 1.5rem; }
+}
+.foot .kit-tiles a { color: var(--ink); } .foot .kit-tiles a.kit-call { color: var(--accent-ink); }

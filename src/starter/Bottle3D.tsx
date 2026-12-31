@@ -18,6 +18,7 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { COMPLIANCE, SHOP } from "../shared/data.js";
+import { lightRenderer } from "../shared/phone";
 
 /** The label is drawn on a canvas, so the bottle in 3D carries the same licence and pharmacist the page shows. */
 function drawLabel(c: HTMLCanvasElement) {
@@ -61,14 +62,15 @@ function labelTexture() {
   return tex;
 }
 
-/** A pharmacy bottle that turns slowly and follows a drag. Drawn only on wide screens with a mouse and WebGL. */
+/** A pharmacy bottle that turns slowly and follows a drag. Wide screens get it at once; phones get a lighter version after the first touch or scroll. */
 export default function Bottle3D() {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = box.current!;
     let renderer: THREE.WebGLRenderer;
-    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" }); } catch { return; }
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    const light = lightRenderer();
+    try { renderer = new THREE.WebGLRenderer({ antialias: !light || devicePixelRatio < 2, alpha: true, powerPreference: light ? "low-power" : "high-performance" }); } catch { return; }
+    renderer.setPixelRatio(Math.min(devicePixelRatio, light ? 1.5 : 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.domElement.setAttribute("aria-hidden", "true");
     renderer.domElement.style.cssText = "width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab";
