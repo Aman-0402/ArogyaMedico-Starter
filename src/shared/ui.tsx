@@ -15,7 +15,6 @@
  */
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import qrcode from "qrcode-generator";
 
 /** The current time, refreshed every half minute, so "open now" stays right. */
 export function useNow(ms = 30000) {
@@ -38,19 +37,28 @@ export function useRoute(): string {
   return hash.replace(/^#\/?/, "").split("?")[0] || "";
 }
 
-/** A QR code drawn as an SVG, in the colours given. */
+/** A QR code drawn as an SVG, in the colours given. The QR library loads only when a code is drawn, so pages without one never pay for it. */
 export function QrCode({ text, size = 160, dark = "#000", light = "#fff", label }: { text: string; size?: number; dark?: string; light?: string; label: string }) {
-  const qr = qrcode(0, "M");
-  qr.addData(text);
-  qr.make();
-  const n = qr.getModuleCount();
-  const cells: string[] = [];
-  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) cells.push(`M${c + 2} ${r + 2}h1v1h-1z`);
-  const view = n + 4;
+  const [code, setCode] = useState<{ view: number; d: string } | null>(null);
+  useEffect(() => {
+    let live = true;
+    import("qrcode-generator").then(({ default: qrcode }) => {
+      if (!live) return;
+      const qr = qrcode(0, "M");
+      qr.addData(text);
+      qr.make();
+      const n = qr.getModuleCount();
+      const cells: string[] = [];
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) cells.push(`M${c + 2} ${r + 2}h1v1h-1z`);
+      setCode({ view: n + 4, d: cells.join("") });
+    });
+    return () => { live = false; };
+  }, [text]);
+  const view = code?.view ?? 33;
   return (
     <svg role="img" aria-label={label} width={size} height={size} viewBox={`0 0 ${view} ${view}`} shapeRendering="crispEdges">
       <rect width={view} height={view} fill={light} />
-      <path d={cells.join("")} fill={dark} />
+      {code && <path d={code.d} fill={dark} />}
     </svg>
   );
 }
@@ -71,14 +79,21 @@ export function Avatar({ size = 96 }: { size?: number; coat?: string; skin?: str
 /** Phones and visitors who ask for less motion get no 3D or animation. */
 export const prefersReducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** True on wide screens with a mouse, WebGL and no wish for less motion. Everyone else gets drawings or numbers, never 3D. */
+let webgl: boolean | undefined;
+/** Can this browser make a WebGL2 context. Asked at most once: making one is slow. */
+const hasWebGL = () => {
+  if (webgl === undefined) {
+    try { webgl = !!document.createElement("canvas").getContext("webgl2"); } catch { webgl = false; }
+  }
+  return webgl;
+};
+
+/** True on wide screens with a mouse, WebGL and no wish for less motion. Everyone else gets drawings or numbers, never 3D. Phones return before WebGL is touched. */
 export function use3D() {
   const [on, setOn] = useState(false);
   useEffect(() => {
-    const wide = matchMedia("(min-width: 900px) and (pointer: fine)").matches;
-    let gl = false;
-    try { gl = !!document.createElement("canvas").getContext("webgl2"); } catch { gl = false; }
-    setOn(wide && gl && !prefersReducedMotion());
+    if (!matchMedia("(min-width: 900px) and (pointer: fine)").matches || prefersReducedMotion()) return;
+    setOn(hasWebGL());
   }, []);
   return on;
 }

@@ -19,12 +19,14 @@
 const DAY = 86400000;
 const pad = (n) => String(n).padStart(2, "0");
 
-/** The day, hour and minute in India now, whatever the visitor's clock says. */
+/**
+ * The day, hour and minute in India now, whatever the visitor's clock says.
+ * India is UTC+5:30 all year with no daylight saving, so plain arithmetic is exact. Intl.DateTimeFormat gives
+ * the same answer but loads the zone database on first use, which costs about 20 ms on a phone before the first paint.
+ */
 export function istParts(date = new Date()) {
-  const f = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", weekday: "short", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-  const p = Object.fromEntries(f.formatToParts(date).map((x) => [x.type, x.value]));
-  const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday);
-  return { day, minutes: Number(p.hour) * 60 + Number(p.minute), iso: `${p.year}-${p.month}-${p.day}` };
+  const t = new Date(date.getTime() + 330 * 60000);
+  return { day: t.getUTCDay(), minutes: t.getUTCHours() * 60 + t.getUTCMinutes(), iso: t.toISOString().slice(0, 10) };
 }
 
 const toMinutes = (hhmm) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3));
