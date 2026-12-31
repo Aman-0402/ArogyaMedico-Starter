@@ -20,6 +20,7 @@ import PlanGuide, { Ribbon } from "../shared/PlanGuide";
 import { CATEGORIES, CHOOSER_URL, COMPLIANCE, RULES, SHOP, STOCK } from "../shared/data.js";
 import { groupHours, istParts, lastMonday, longDate, openStatus, rupees, STOCK_LABEL, whatsappUrl } from "../shared/logic.js";
 import { ContactTiles, FootLicence, hideClass, Plates, QuickBar, use3DEverywhere, useHeaderHide, useSheet } from "../shared/phone";
+import { PageFlow } from "../shared/pageflow";
 import { Avatar, Photo, prefersReducedMotion, QrCode, useNow, useRoute } from "../shared/ui";
 
 const Bottle3D = lazy(() => import("./Bottle3D"));
@@ -331,6 +332,7 @@ export default function App() {
       </header>
 
       <main id="main" tabIndex={-1} ref={main}>
+        <PageFlow k={page}>
         {page === "" && <Home status={status} updated={updated} threeD={threeD} />}
         {page === "medicines" && <Medicines updated={updated} />}
         {page === "licence" && <Licence />}
@@ -338,6 +340,7 @@ export default function App() {
         {page === "notice" && <Notice />}
         {page === "plan" && <PlanGuide id="starter" accent="#0b7a4b" />}
         {!["", "medicines", "licence", "visit", "notice", "plan"].includes(page) && <section className="wrap page"><h1>Page not found</h1><p><a href="#/">Go to the home page</a></p></section>}
+        </PageFlow>
       </main>
 
       <div className="noprint"><QuickBar hide={menu} /></div>
