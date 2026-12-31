@@ -176,7 +176,7 @@ export const PLAN_OFFER = {
     includes: [
       ["What the Uttar Pradesh rule asks for", ["Pharmacy name and drug licence numbers", "Licence holder and the address of the premises", "Pharmacist's name, registration number and picture", "Stock list updated every week, with the date", "The site address printed for the billing counter"]],
       ["What helps your customers", ["Open now or closed, with today's hours", "Call, WhatsApp and directions in one tap", "Prescription medicines clearly marked", "A list of rules in plain words"]],
-      ["What you also get", ["A medicine bottle in 3D on the home page, on wide screens, with the licence on its label", "A print-ready notice for the billing counter with a QR code", "A short opening animation, once per visit", "Your logo, colours and a free web address"]],
+      ["What you also get", ["A medicine bottle in 3D on the home page, with the licence on its label (a lighter one on phones, once the visitor touches or scrolls)", "A print-ready notice for the billing counter with a QR code", "A short opening animation, once per visit", "Your logo, colours and a free web address"]],
     ],
     leaves: [["Search and filter the stock list", "Basic"], ["An order list that opens WhatsApp", "Basic"], ["Prescription, delivery, refill and help pages", "Basic"], ["A dashboard to update stock yourself", "Business"], ["Branches, a price table and a generic finder", "Premium"]],
     note: "Starter has no dashboard, so we change the stock list when you send the new list each week.",
@@ -191,7 +191,7 @@ export const PLAN_OFFER = {
     includes: [
       ["Everything in Starter", ["All the fields the Uttar Pradesh rule asks for", "The weekly stock list with its update date", "Call, WhatsApp and directions"]],
       ["What Basic adds", ["Search and filters on the stock list", "An order list with quantities that opens WhatsApp, with no payment taken", "A prescription page with a checklist before you send", "A delivery page that tells a customer whether you deliver to their area", "Counter services, medicine tips, a refill calculator and twelve answers", "A question form that opens WhatsApp"]],
-      ["What you also get", ["A pill strip in 3D on the home page, on wide screens", "Basic SEO so Google can read the site", "Your own domain connected", "A menu that groups the pages so nothing is buried"]],
+      ["What you also get", ["A pill strip in 3D on the home page (a lighter one on phones, once the visitor touches or scrolls)", "Basic SEO so Google can read the site", "Your own domain connected", "A menu that groups the pages so nothing is buried"]],
     ],
     leaves: [["A working dashboard with charts and a phone view", "Business"], ["Care pages and a monthly refill club", "Business"], ["Branches, a price table and a generic finder", "Premium"]],
     note: "",
@@ -206,7 +206,7 @@ export const PLAN_OFFER = {
     includes: [
       ["Everything in Basic", ["All twelve pages, search, filters and the order list", "Prescription, delivery, refill, tips and questions", "All the fields the Uttar Pradesh rule asks for"]],
       ["What Business adds", ["A working dashboard: today's numbers in charts, stock, orders, expiry watch, supplier record and refill reminders", "The dashboard on a phone, with a preview of how it looks there", "A sample day shown step by step, so staff learn it in minutes", "Four care pages, a monthly refill club, privacy and returns pages", "A banner that warns when the weekly update is late"]],
-      ["What you also get", ["A 3D stock chart on the home page, on wide screens", "Admin screens that fit any screen size", "Data kept in the browser for this sample, and a reset button", "Full SEO set up, visitor statistics set up"]],
+      ["What you also get", ["A home page built around the shelf: a stock strip drawn like a blister pack, where a tap on a pocket adds the medicine to the order", "Admin screens that fit any screen size", "Data kept in the browser for this sample, and a reset button", "Full SEO set up, visitor statistics set up"]],
     ],
     leaves: [["Three branches, each with its own licence", "Premium"], ["A price table with MRP, price to patient and purchase price", "Premium"], ["A generic alternative finder", "Premium"], ["Customer accounts and order tracking", "Premium"], ["A group dashboard across branches", "Premium"]],
     note: "In this sample the dashboard keeps its data in your browser only, and the charts use made-up numbers plus whatever you change. A real shop gets a database behind it.",
