@@ -20,6 +20,7 @@ import PlanGuide, { Ribbon } from "../shared/PlanGuide";
 import { CATEGORIES, CHOOSER_URL, COMPLIANCE, RULES, SHOP, STOCK } from "../shared/data.js";
 import { groupHours, istParts, lastMonday, longDate, openStatus, rupees, STOCK_LABEL, whatsappUrl } from "../shared/logic.js";
 import { ContactTiles, FootLicence, hideClass, Plates, use3DEverywhere, useHeaderHide } from "../shared/phone";
+import { GuideBar } from "../shared/guidebar";
 import { TabBar } from "../shared/tabbar";
 import { PageFlow, useCurtain } from "../shared/pageflow";
 import { Avatar, Photo, prefersReducedMotion, QrCode, useNow, useRoute } from "../shared/ui";
@@ -339,7 +340,9 @@ export default function App() {
         </PageFlow>
       </main>
 
-      <TabBar route={page} tabs={[{ to: "", label: "Home", Icon: House }, { to: "medicines", label: "Medicines", Icon: Pill }, { to: "visit", label: "Visit", Icon: MapPin }]} pages={PAGES.map(([id, label]) => ({ id, label }))} status={status} />
+      {page === "plan" ? <GuideBar id="starter" /> : (
+        <TabBar route={page} tabs={[{ to: "", label: "Home", Icon: House }, { to: "medicines", label: "Medicines", Icon: Pill }, { to: "visit", label: "Visit", Icon: MapPin }]} pages={PAGES.map(([id, label]) => ({ id, label }))} status={status} />
+      )}
       <footer className="foot noprint">
         <div className="strip-line" aria-hidden />
         <div className="wrap foot-in">

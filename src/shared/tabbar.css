@@ -27,8 +27,8 @@
   .tb > a, .tb > button { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; min-height: 3.75rem; padding: 0.3rem 0.1rem; border: 0; border-radius: 0; background: transparent; color: var(--muted, #555); font: inherit; font-size: 0.75rem; font-weight: 700; line-height: 1.15; text-align: center; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .tb > a:active, .tb > button:active { background: color-mix(in srgb, var(--accent, #0a6b43) 14%, var(--surface, #fff)); }
   .tb [aria-current="page"] { background: color-mix(in srgb, var(--accent, #0a6b43) 12%, var(--surface, #fff)); color: var(--ink, #111); font-weight: 800; box-shadow: inset 0 3px 0 var(--accent, #0a6b43); }
-  .tb > a.tb-wa { background: var(--accent, #0a6b43); color: var(--accent-ink, #fff); }
-  .tb > a.tb-wa:active { opacity: 0.88; }
+  .tb > a.tb-wa, .tb > a.tb-go { background: var(--accent, #0a6b43); color: var(--accent-ink, #fff); }
+  .tb > a.tb-wa:active, .tb > a.tb-go:active { opacity: 0.88; }
   .tb-count { position: absolute; top: 0.3rem; left: calc(50% + 0.5rem); display: inline-grid; place-items: center; min-width: 1.15rem; height: 1.15rem; padding: 0 0.28rem; border-radius: 4px; background: #b3261e; color: #fff; font-size: 0.72rem; font-weight: 800; line-height: 1; }
   .tb a:focus-visible, .tb button:focus-visible { outline: 3px solid var(--ink, #111); outline-offset: -3px; }
   body:has(.tb) { padding-bottom: calc(3.75rem + env(safe-area-inset-bottom)); }
