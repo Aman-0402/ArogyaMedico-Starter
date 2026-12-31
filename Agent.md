@@ -28,6 +28,7 @@ Five pages: home, medicines, licence and pharmacist, visit and order, and a prin
 - A visually hidden element (`.sr`) inside a `.scroll` table wrapper needs the wrapper to be `position: relative`, or it escapes the clip and widens the page on phones.
 - `src/shared` is a copy: the other three plan repositories have the same files. A change there should be made in all four, or noted here as a difference.
 - This plan keeps its own look: white notice sheet, Atkinson Hyperlegible, one green. Do not borrow the look of another plan.
+- The footer ends with the domain line: "On a real site you buy your own domain, in your own name and with your own ID, for the years you choose. The domain, its renewals and any legal matter about it are yours, not ours." (same meaning as `DOMAIN_NOTE` in the freelancer repo's `src/content/packages.ts`; owner's words, 2026-12-31). Keep it in the footer of every page and in any new demo built from this one.
 
 ## Map
 

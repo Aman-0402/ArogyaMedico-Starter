@@ -356,6 +356,7 @@ export default function App() {
           </div>
           <FootLicence updated={updated} href="#/licence" />
           <p>This is a sample website for a pharmacy. The shop, people, numbers and prices are made up, and the photos are stock images. <a href={CHOOSER_URL}>See the other plans</a></p>
+          <p>On a real site you buy your own domain, in your own name and with your own ID, for the years you choose. The domain, its renewals and any legal matter about it are yours, not ours.</p>
           <p>Website by Aman Raj, <a href="https://aman-0402.github.io/freelancer/work/arogya-medico/start/">pick the features you want</a>.</p>
         </div>
       </footer>
