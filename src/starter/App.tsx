@@ -20,12 +20,14 @@ import PlanGuide, { Ribbon } from "../shared/PlanGuide";
 import { CATEGORIES, CHOOSER_URL, COMPLIANCE, RULES, SHOP, STOCK } from "../shared/data.js";
 import { groupHours, istParts, lastMonday, longDate, openStatus, rupees, STOCK_LABEL, whatsappUrl } from "../shared/logic.js";
 import { ContactTiles, FootLicence, hideClass, Plates, use3DEverywhere, useHeaderHide } from "../shared/phone";
-import { GuideBar } from "../shared/guidebar";
 import { TabBar } from "../shared/tabbar";
-import { PageFlow, useCurtain } from "../shared/pageflow";
+import { PageFlow, useCurtain, useWarm } from "../shared/pageflow";
 import { Avatar, Photo, prefersReducedMotion, QrCode, useNow, useRoute } from "../shared/ui";
 
 const Bottle3D = lazy(() => import("./Bottle3D"));
+// Only the plan page uses it, so it is its own small chunk, fetched after the first touch.
+const loadGuide = () => import("../shared/guidebar");
+const GuideBar = lazy(() => loadGuide().then((m) => ({ default: m.GuideBar })));
 
 const wa = whatsappUrl(SHOP.phone, `Hello ${SHOP.name}, I would like to order medicines. I will send the list in this chat.`);
 const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SHOP.mapQuery)}`;
@@ -300,6 +302,7 @@ export default function App() {
   const page = route.split("/")[0];
   const now = useNow();
   useCurtain(CHOOSER_URL);
+  useWarm(loadGuide);
   const threeD = use3DEverywhere();
   const head = useHeaderHide(false);
   const main = useRef<HTMLElement>(null);
@@ -340,7 +343,7 @@ export default function App() {
         </PageFlow>
       </main>
 
-      {page === "plan" ? <GuideBar id="starter" /> : (
+      {page === "plan" ? <Suspense fallback={null}><GuideBar id="starter" /></Suspense> : (
         <TabBar route={page} tabs={[{ to: "", label: "Home", Icon: House }, { to: "medicines", label: "Medicines", Icon: Pill }, { to: "visit", label: "Visit", Icon: MapPin }]} pages={PAGES.map(([id, label]) => ({ id, label }))} status={status} />
       )}
       <footer className="foot noprint">
