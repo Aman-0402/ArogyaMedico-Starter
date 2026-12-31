@@ -15,11 +15,12 @@
  */
 
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { ArrowRight, Check, MapPin, Menu, MessageCircle, Phone, Printer, X } from "lucide-react";
+import { ArrowRight, Check, House, MapPin, MessageCircle, Phone, Pill, Printer } from "lucide-react";
 import PlanGuide, { Ribbon } from "../shared/PlanGuide";
 import { CATEGORIES, CHOOSER_URL, COMPLIANCE, RULES, SHOP, STOCK } from "../shared/data.js";
 import { groupHours, istParts, lastMonday, longDate, openStatus, rupees, STOCK_LABEL, whatsappUrl } from "../shared/logic.js";
-import { ContactTiles, FootLicence, hideClass, Plates, QuickBar, use3DEverywhere, useHeaderHide, useSheet } from "../shared/phone";
+import { ContactTiles, FootLicence, hideClass, Plates, use3DEverywhere, useHeaderHide } from "../shared/phone";
+import { TabBar } from "../shared/tabbar";
 import { PageFlow, useCurtain } from "../shared/pageflow";
 import { Avatar, Photo, prefersReducedMotion, QrCode, useNow, useRoute } from "../shared/ui";
 
@@ -299,15 +300,12 @@ export default function App() {
   const now = useNow();
   useCurtain(CHOOSER_URL);
   const threeD = use3DEverywhere();
-  const [menu, setMenu] = useState(false);
-  const head = useHeaderHide(menu);
-  useSheet(menu, () => setMenu(false));
+  const head = useHeaderHide(false);
   const main = useRef<HTMLElement>(null);
   const first = useRef(true);
   const status = openStatus(SHOP.hours, now);
   const updated = longDate(lastMonday(now));
   useEffect(() => {
-    setMenu(false);
     document.title = `${TITLES[page] ?? "Page not found"} | ${SHOP.name}`;
     if (first.current) { first.current = false; return; }
     scrollTo(0, 0);
@@ -322,13 +320,10 @@ export default function App() {
       <header className={`bar noprint${hideClass(head)}`} onFocusCapture={head.show}>
         <div className="wrap bar-in">
           <a className="mark" href="#/"><span className="cross" aria-hidden>+</span>{SHOP.name}</a>
-          <nav id="nav" className={menu ? "open" : ""} aria-label="Pages">
+          <nav id="nav" aria-label="Pages">
             {PAGES.map(([id, label]) => <a key={id} href={`#/${id}`} aria-current={page === id ? "page" : undefined}>{label}</a>)}
-            <ContactTiles className="kit-sheet-tiles" />
-            <p className={`kit-sheet-note status ${status.open ? "is-open" : ""}`}>{status.text}</p>
           </nav>
           <a className="btn solid call" href={`tel:+91${SHOP.phone}`} aria-label={`Call ${phone}`}><Phone size={18} aria-hidden /><span>Call {phone}</span></a>
-          <button type="button" className="menu-btn" aria-expanded={menu} aria-controls="nav" onClick={() => setMenu(!menu)}>{menu ? <X size={22} aria-label="Close menu" /> : <Menu size={22} aria-label="Open menu" />}</button>
         </div>
       </header>
 
@@ -344,7 +339,7 @@ export default function App() {
         </PageFlow>
       </main>
 
-      <div className="noprint"><QuickBar hide={menu} /></div>
+      <TabBar route={page} tabs={[{ to: "", label: "Home", Icon: House }, { to: "medicines", label: "Medicines", Icon: Pill }, { to: "visit", label: "Visit", Icon: MapPin }]} pages={PAGES.map(([id, label]) => ({ id, label }))} status={status} />
       <footer className="foot noprint">
         <div className="strip-line" aria-hidden />
         <div className="wrap foot-in">
